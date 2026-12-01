@@ -20,6 +20,8 @@ Python module for OCI specifications.
 
 %prep
 %setup -q -n opencontainers-0.0.14
+# pytest-runner is only there so setup.py test can run. ABF has no network.
+sed -i '/setup_requires=\["pytest-runner"\]/d' setup.py
 
 %install -a
 rm -rf %{buildroot}%{python_sitelib}/opencontainers/tests
